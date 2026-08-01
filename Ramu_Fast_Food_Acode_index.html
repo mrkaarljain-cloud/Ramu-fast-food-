@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramu Fast Food</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff7ed;color:#222}
+header{position:sticky;top:0;z-index:20;background:#111;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:800;color:#ffb300}.cart-btn,.primary{border:0;background:#ff6500;color:#fff;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{min-height:360px;display:grid;place-items:center;text-align:center;color:#fff;padding:25px;background:linear-gradient(#0009,#0009),url("https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80") center/cover}
+.hero h1{font-size:44px;color:#ffb300;margin:0 0 10px}.section{padding:35px 5%}.title{text-align:center;font-size:30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #0002}.card img{width:100%;height:175px;object-fit:cover}.card-body{padding:14px}.price{font-size:21px;font-weight:800;color:#ff6500;margin:10px 0}.buttons{display:flex;gap:8px}.buttons button{flex:1;border:0;padding:11px;border-radius:9px;color:#fff;font-weight:700;cursor:pointer}.add{background:#111}.buy{background:#ff6500}
+footer{background:#111;color:#fff;text-align:center;padding:35px 20px}footer h2{color:#ffb300}.footer-btn{display:inline-block;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;margin:4px;font-weight:700;background:#ff6500}.call{background:#25d366}
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:1000;
+    padding:12px;
+    overflow:auto;
+    align-items:center;
+    justify-content:center;
+}
+
+.overlay.show{
+    display:flex;
+}
+
+.modal{
+    background:#fff;
+    width:100%;
+    max-width:570px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:18px;
+    padding:20px;
+    position:relative;
+}{position:absolute;right:10px;top:10px;border:0;background:#111;color:#fff;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}
+.item{background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.item-top{display:flex;justify-content:space-between;font-weight:700}.controls{display:flex;gap:8px;align-items:center;margin-top:8px}.controls button{border:0;background:#ff6500;color:#fff;width:34px;height:34px;border-radius:7px;font-size:18px}.controls .delete{background:#e53935}
+label{display:block;font-weight:700;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font-size:15px}textarea{height:80px}
+.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.payment{border:2px solid #ddd;border-radius:12px;text-align:center;padding:12px;cursor:pointer}.payment.selected{border-color:#ff6500;background:#fff3e8}.pay-logo{width:55px;height:55px;margin:auto;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:27px;font-weight:800}.bhim{background:#2874f0}.phonepe{background:#6739b7}.gpay{background:#4285f4}.paytm{background:#00a7e1}.cod-icon{font-size:40px;height:55px;display:grid;place-items:center}
+.summary{background:#111;color:#fff;padding:15px;border-radius:12px;margin:15px 0}.row{display:flex;justify-content:space-between;margin:7px 0}.grand{border-top:1px solid #555;padding-top:10px;font-size:20px;font-weight:800}.grand strong{color:#ffb300}.action{width:100%;border:0;padding:13px;border-radius:9px;color:#fff;font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}.whatsapp{background:#25d366}.upi{background:#ff6500}.cod{background:#111}.status{margin-top:12px;padding:12px;border-radius:9px;text-align:center;font-weight:700;display:none}.success{display:block;background:#e7f7ed;color:#16803c}.error{display:block;background:#ffeaea;color:#c62828}
+@media(max-width:600px){.hero h1{font-size:35px}.menu{grid-template-columns:repeat(2,1fr);gap:10px}.card img{height:140px}.buttons{flex-direction:column}}@media(max-width:390px){.menu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">🍔 Ramu Fast Food</div><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></header>
+
+<section class="hero"><div><h1>Ramu Fast Food</h1><p>🔥 Fresh • Hot • Tasty • Affordable 🔥</p><button class="primary" onclick="document.getElementById('menu').scrollIntoView()">🍔 Order Now</button></div></section>
+
+<section class="section" id="menu"><h2 class="title">🍔 Our Menu</h2><div class="menu">
+<div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"><div class="card-body"><h3>🍔 Burger</h3><p>Fresh & tasty burger</p><div class="price">₹20</div><div class="buttons"><button class="buy" onclick="buyNow('Burger',20)">🛒 Buy Now</button><button class="add" onclick="addToCart('Burger',20)">➕ Cart</button></div></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80"><div class="card-body"><h3>🥟 Momos</h3><p>6 pieces</p><div class="price">₹20</div><div class="buttons"><button class="buy" onclick="buyNow('Momos - 6 pcs',20)">🛒 Buy Now</button><button class="add" onclick="addToCart('Momos - 6 pcs',20)">➕ Cart</button></div></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=700&q=80"><div class="card-body"><h3>🍜 Chow Mein</h3><p>Hot & spicy</p><div class="price">₹20</div><div class="buttons"><button class="buy" onclick="buyNow('Chow Mein',20)">🛒 Buy Now</button><button class="add" onclick="addToCart('Chow Mein',20)">➕ Cart</button></div></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=700&q=80"><div class="card-body"><h3>🍳 Egg Chow Mein</h3><p>Tasty egg chow mein</p><div class="price">₹30</div><div class="buttons"><button class="buy" onclick="buyNow('Egg Chow Mein',30)">🛒 Buy Now</button><button class="add" onclick="addToCart('Egg Chow Mein',30)">➕ Cart</button></div></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"><div class="card-body"><h3>🥐 Pettiz</h3><p>Crispy & fresh</p><div class="price">₹20</div><div class="buttons"><button class="buy" onclick="buyNow('Pettiz',20)">🛒 Buy Now</button><button class="add" onclick="addToCart('Pettiz',20)">➕ Cart</button></div></div></div>
+</div></section>
+
+<footer><h2>🍔 Ramu Fast Food</h2><p>📱 6397505369</p><p>📧 ramusharmax1234@gmail.com</p><p>📍 Achhnera Thana ke Pass,<br>Agra-Lucknow Highway,<br>Uttar Pradesh, India</p><a class="footer-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Achhnera+Thana+Agra+Uttar+Pradesh">📍 Get Directions</a><a class="footer-btn call" href="tel:6397505369">📞 Call Now</a><p>🛵 Delivery ₹5</p></footer>
+
+<div class="overlay" id="orderOverlay"><div class="modal"><button class="close" onclick="closeOrder()">×</button><h2>🍔 Complete Your Order</h2><div id="orderItems"></div>
+<label>👤 Full Name</label><input id="name" placeholder="Enter your full name">
+<label>📱 Mobile Number</label><input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
+<label>📧 Customer Email</label><input id="customerEmail" type="email" placeholder="Enter your email">
+<label>🏠 Full Address</label><textarea id="address" placeholder="House No., Village/Colony, Street, Area"></textarea>
+<label>📍 Landmark</label><input id="landmark" placeholder="Example: Near school">
+
+<h3>💳 Payment Method</h3><div class="payment-grid">
+<div class="payment" onclick="selectPayment(this,'BHIM UPI')"><div class="pay-logo bhim">B</div><b>BHIM UPI</b></div>
+<div class="payment" onclick="selectPayment(this,'PhonePe')"><div class="pay-logo phonepe">P</div><b>PhonePe</b></div>
+<div class="payment" onclick="selectPayment(this,'Google Pay')"><div class="pay-logo gpay">G</div><b>Google Pay</b></div>
+<div class="payment" onclick="selectPayment(this,'Paytm')"><div class="pay-logo paytm">P</div><b>Paytm</b></div>
+<div class="payment" onclick="selectPayment(this,'Cash on Delivery')"><div class="cod-icon">💵</div><b>Cash on Delivery</b></div>
+</div>
+
+<div class="summary"><div class="row"><span>💰 Food Total</span><strong>₹<span id="foodTotal">0</span></strong></div><div class="row"><span>🛵 Delivery</span><strong>₹5</strong></div><div class="row grand"><span>💵 Grand Total</span><strong>₹<span id="grandTotal">5</span></strong></div></div>
+<button class="action whatsapp" onclick="sendWhatsApp()">💬 Order on WhatsApp</button><button class="action upi" onclick="payUPI()">📱 Pay via UPI</button><button class="action cod" onclick="confirmCOD()">💵 Confirm Cash on Delivery</button><div id="emailStatus" class="status"></div>
+</div></div>
+
+<div class="overlay" id="cartOverlay"><div class="modal"><button class="close" onclick="closeCart()">×</button><h2>🛒 Your Cart</h2><div id="cartItems"></div><div class="summary"><div class="row"><span>💰 Food Total</span><strong>₹<span id="cartFood">0</span></strong></div><div class="row"><span>🛵 Delivery</span><strong>₹<span id="cartDelivery">0</span></strong></div><div class="row grand"><span>💵 Grand Total</span><strong>₹<span id="cartGrand">0</span></strong></div></div><button class="action upi" onclick="checkout()">📦 Checkout</button></div></div>
+
+<script>
+/* ===== EMAILJS: REPLACE THESE 4 VALUES ===== */
+const EMAILJS_PUBLIC_KEY="7A0J2GFUjqUWzcpzF";
+const EMAILJS_SERVICE_ID="service_qhlek1s";
+const ADMIN_TEMPLATE_ID="template_gwguuho";
+const CUSTOMER_TEMPLATE_ID="template_3l10qah";
+const ADMIN_EMAIL="ramusharmax1234@gmail.com";
+
+/* ===== SHOP SETTINGS ===== */
+const UPI_ID="6397505369-2@axl";
+const WHATSAPP="916397505369";
+const DELIVERY=5;
+let cart=[],payment="";
+
+emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+
+function addToCart(name,price){let x=cart.find(i=>i.name===name);x?x.qty++:cart.push({name,price,qty:1});updateCart();alert("✅ "+name+" added to cart!")}
+function buyNow(name,price){cart=[{name,price,qty:1}];updateOrder();document.getElementById("orderOverlay").classList.add("show")}
+function openCart(){updateCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function closeOrder(){document.getElementById("orderOverlay").classList.remove("show")}
+function checkout(){if(!cart.length)return alert("🛒 Cart is empty!");closeCart();updateOrder();document.getElementById("orderOverlay").classList.add("show")}
+
+function updateCart(){let b=document.getElementById("cartItems"),food=0,count=0;b.innerHTML="";cart.forEach((x,i)=>{let t=x.price*x.qty;food+=t;count+=x.qty;b.innerHTML+=`<div class="item"><div class="item-top"><span>${x.name}</span><span>₹${t}</span></div><div class="controls"><button onclick="cartMinus(${i})">−</button><strong>${x.qty}</strong><button onclick="cartPlus(${i})">+</button><button class="delete" onclick="cartDelete(${i})">🗑</button></div></div>`});if(!cart.length)b.innerHTML='<p style="text-align:center">🛒 Cart is empty</p>';document.getElementById("cartCount").textContent=count;document.getElementById("cartFood").textContent=food;document.getElementById("cartDelivery").textContent=cart.length?DELIVERY:0;document.getElementById("cartGrand").textContent=food+(cart.length?DELIVERY:0)}
+function cartPlus(i){cart[i].qty++;updateCart()}function cartMinus(i){if(--cart[i].qty<=0)cart.splice(i,1);updateCart()}function cartDelete(i){cart.splice(i,1);updateCart()}
+
+function updateOrder(){let b=document.getElementById("orderItems"),food=0;b.innerHTML="";cart.forEach((x,i)=>{let t=x.price*x.qty;food+=t;b.innerHTML+=`<div class="item"><div class="item-top"><span>${x.name}</span><span>₹${t}</span></div><div class="controls"><button onclick="orderMinus(${i})">−</button><strong>${x.qty}</strong><button onclick="orderPlus(${i})">+</button><button class="delete" onclick="orderDelete(${i})">🗑</button></div></div>`});document.getElementById("foodTotal").textContent=food;document.getElementById("grandTotal").textContent=food+(cart.length?DELIVERY:0)}
+function orderPlus(i){cart[i].qty++;updateOrder()}function orderMinus(i){if(--cart[i].qty<=0)cart.splice(i,1);updateOrder()}function orderDelete(i){cart.splice(i,1);updateOrder()}
+function selectPayment(el,m){document.querySelectorAll(".payment").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");payment=m}
+
+function getCustomer(){let name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("customerEmail").value.trim(),address=document.getElementById("address").value.trim(),landmark=document.getElementById("landmark").value.trim();if(!name)return alert("Enter your name"),null;if(!/^[0-9]{10}$/.test(phone))return alert("Enter a valid 10 digit mobile number"),null;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert("Enter a valid email"),null;if(!address)return alert("Enter full address"),null;if(!landmark)return alert("Enter landmark"),null;if(!cart.length)return alert("Cart is empty"),null;return{name,phone,email,address,landmark}}
+function getTotals(){let food=0,items=cart.map(x=>{let t=x.price*x.qty;food+=t;return x.name+" × "+x.qty+" = ₹"+t}).join("\n");return{items,food,delivery:DELIVERY,total:food+DELIVERY}}
+function buildParams(){let c=getCustomer();if(!c)return null;let o=getTotals(),id="RAMU-"+Date.now().toString().slice(-8);return{order_id:id,customer_name:c.name,customer_email:c.email,customer_phone:c.phone,customer_address:c.address,customer_landmark:c.landmark,order_items:o.items,food_total:"₹"+o.food,delivery:"₹"+o.delivery,grand_total:"₹"+o.total,payment_method:payment||"Not selected",admin_email:ADMIN_EMAIL}}
+async function sendEmails(){let p=buildParams();if(!p)return false;let s=document.getElementById("emailStatus");s.className="status";s.style.display="block";s.textContent="📧 Sending emails...";try{await emailjs.send(EMAILJS_SERVICE_ID,ADMIN_TEMPLATE_ID,p);await emailjs.send(EMAILJS_SERVICE_ID,CUSTOMER_TEMPLATE_ID,p);s.className="status success";s.textContent="✅ Order placed. Emails sent to admin and customer.";alert("✅ Order placed successfully!\n\nOrder ID: "+p.order_id+"\n\n📧 Admin and customer emails sent.");return p}catch(e){console.error(e);s.className="status error";s.textContent="❌ Email failed. Check EmailJS settings.";alert("❌ Email failed.\n\nCheck Public Key, Service ID and Template IDs.");return false}}
+async function confirmCOD(){payment="Cash on Delivery";let p=await sendEmails();if(p){cart=[];updateCart();closeOrder()}}
+async function payUPI(){let c=getCustomer();if(!c)return;payment=payment||"UPI";let p=await sendEmails();if(p){let o=getTotals();window.location.href="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent("Ramu Fast Food")+"&am="+o.total+"&cu=INR"}}
+function sendWhatsApp(){let c=getCustomer();if(!c)return;let o=getTotals();let msg=`🍔 RAMU FAST FOOD%0A%0AOrder Request%0A%0AName: ${encodeURIComponent(c.name)}%0AMobile: ${encodeURIComponent(c.phone)}%0AEmail: ${encodeURIComponent(c.email)}%0AAddress: ${encodeURIComponent(c.address)}%0ALandmark: ${encodeURIComponent(c.landmark)}%0A%0AItems:%0A${encodeURIComponent(o.items)}%0A%0AFood Total: ₹${o.food}%0ADelivery: ₹${o.delivery}%0AGrand Total: ₹${o.total}%0APayment: ${encodeURIComponent(payment||"Not selected")}`;window.open("https://wa.me/"+WHATSAPP+"?text="+msg,"_blank")}
+updateCart();
+</script>
+</body>
+</html>
